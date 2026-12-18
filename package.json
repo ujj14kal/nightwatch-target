@@ -1,0 +1,17 @@
+{
+  "name": "nightwatch-target",
+  "version": "0.1.0",
+  "description": "Sample target app for the NightWatch_AI security-fix crew (Night Shift hackathon)",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=junit.xml \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
