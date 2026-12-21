@@ -1,8 +1,13 @@
-import { exec } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { basename, join } from "node:path";
 
-/** Runs one command line and resolves with its trimmed stdout. */
-export function runCommand(commandLine, cwd) {
-  return new Promise((resolve, reject) => {
-    exec(commandLine, { cwd }, (err, stdout) => (err ? reject(err) : resolve(stdout.trim())));
-  });
+/** Handle the lines route's `wc -l < page` request without a shell. */
+export async function runCommand(commandLine, cwd) {
+  const prefix = "wc -l < ";
+  const page = commandLine.slice(prefix.length);
+  if (!commandLine.startsWith(prefix) || !page || basename(page) !== page) {
+    throw new Error("Invalid page request");
+  }
+  const text = await readFile(join(cwd, page), "utf8");
+  return String(text.split("\n").length - 1);
 }
